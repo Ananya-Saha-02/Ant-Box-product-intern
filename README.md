@@ -1,110 +1,149 @@
+
+
 # TrustLedger AI
+
 ### Evidence-backed invoice verification and exception management
 
 **ANTBOX Product Intern Take-Home Assignment**
 
-TrustLedger AI is a prototype of an AI-powered invoice verification assistant designed for SMB finance and operations teams.
+TrustLedger AI is a prototype of an AI-assisted invoice verification and exception management workflow for SMB finance and operations teams.
 
-The product addresses a key problem in AI workflow adoption: teams lose trust when AI makes confident mistakes, provides insufficient evidence, or takes too long to deliver useful value.
+The product is designed around a simple principle:
 
-Instead of blindly automating financial decisions, TrustLedger AI helps finance teams identify discrepancies, understand supporting evidence, and retain control over approvals.
+> Evidence first. Exceptions second. Human approval always.
 
 ## Live Prototype
 
-[**Open TrustLedger AI**](https://vivid-trust-ledger-flow.base44.app)
+**[Open TrustLedger AI Prototype](https://vivid-trust-ledger-flow.base44.app)**
 
-The prototype uses simulated AI outputs and sample invoice data. It does not connect to a live accounting system or execute payments.
+The prototype demonstrates an invoice review workflow with sample records, supporting evidence, discrepancy flags, human corrections and audit history.
 
-## The Problem
+It is publicly accessible for demonstration.
 
-Finance teams often verify invoices by manually comparing invoice details against purchase orders, goods receipt notes, vendor records, and other supporting documents.
+## Problem
 
-This creates several problems:
+Finance teams do more than read invoices.
 
-- Repetitive manual verification.
-- Difficulty locating supporting documents.
-- Duplicate invoices and quantity or rate discrepancies.
-- Limited visibility into why an AI system flagged or accepted a value.
-- Loss of trust when AI recommendations are confidently incorrect.
+They must verify whether the billed quantities, rates, taxes and totals are supported by purchase orders, goods receipt notes and other business records.
 
-The product focuses on making AI decisions explainable, reviewable, and accountable.
+An AI tool can extract invoice fields correctly and still make an unsafe recommendation if it overlooks missing evidence or a discrepancy.
+
+TrustLedger AI addresses three problems:
+
+1. Invoice information is manually extracted and checked.
+2. Users struggle to understand discrepancies and uncertainty.
+3. Incorrect AI recommendations can damage trust and force users to repeat the entire verification process manually.
 
 ## Target User
 
-**SMB Finance and Operations Managers**
+**Primary persona:** Finance Executive / Accounts Payable Executive in a small or mid-sized manufacturing, trading or distribution business.
 
-The initial target segment is finance teams in purchase-order-based manufacturing, trading, and distribution businesses.
+**Secondary persona:** Finance Manager / Business Owner responsible for reviewing exceptions and approving invoices.
 
-Their primary need is to verify invoices efficiently while maintaining control over exceptions and financial approvals.
+The initial workflow focuses on businesses that regularly match vendor invoices against purchase orders and goods receipt records.
 
-## Core Product Features
+## Core Features
 
-### 1. Evidence-backed invoice extraction
-Extract invoice information and connect extracted values to their supporting source documents.
+### 1. Evidence-Backed Invoice Extraction
 
-### 2. Confidence-based discrepancy detection
-Identify inconsistencies between invoices, purchase orders, and goods receipt records. Route uncertain or conflicting cases for human review.
+- Structured invoice information.
+- Original invoice visibility.
+- Source-backed fields.
+- Unclear or uncertain information highlighted.
 
-### 3. Human review and audit history
-Allow finance users to confirm, correct, override, approve, or reject recommendations while maintaining a record of decisions.
+### 2. Discrepancy Detection
+
+- Purchase order versus invoice comparison.
+- Quantity and rate mismatch detection.
+- Financial difference calculations.
+- Missing and conflicting evidence identification.
+- Actionable review recommendations.
+
+### 3. Human Review and Audit History
+
+- Review and correct extracted information.
+- Override system recommendations.
+- Resolve discrepancies.
+- Approve or reject invoices for the next workflow stage.
+- Maintain a traceable history of user actions.
 
 ## Prototype Walkthrough
 
-The prototype demonstrates:
+The prototype provides the following main areas:
 
-1. Dashboard overview of invoice processing.
-2. Invoice upload and verification workflow.
-3. Invoice details and supporting evidence.
-4. High-confidence matched invoice.
-5. Low-confidence or conflicting invoice requiring review.
-6. Human correction and approval workflow.
-7. Audit history and decision records.
-8. PDF verification report export.
+1. **Dashboard:** Overview of invoice activity and review status.
+2. **Invoice List:** Access to available invoice records.
+3. **Review Queue:** Identify invoices requiring attention.
+4. **Invoice Details:** Inspect extracted fields, supporting evidence and discrepancies.
+5. **Audit History:** Review recorded actions and decisions.
+6. **Upload Flow:** Add an invoice and supporting documents through the demonstration workflow.
 
-**Important:** The AI processing is simulated. The prototype demonstrates the intended product experience and decision workflow, not production-grade AI accuracy.
+The demonstration includes different invoice scenarios, including matched records, missing or uncertain information and quantity conflicts.
+
+## Important Prototype Limitations
+
+The prototype demonstrates the intended product experience, not a production-ready AI verification engine.
+
+- AI extraction and verification outputs are simulated using predefined demonstration cases.
+- The prototype does not establish real-world OCR or AI accuracy.
+- It does not execute vendor payments.
+- It does not provide live accounting or ERP integrations.
+- Its demonstration records should not be treated as real financial records.
+- Public demonstration access is intended for evaluation, not for storing confidential business invoices.
+
+The product concept and proposed production workflow are documented separately from the capabilities implemented in the prototype.
 
 ## Assignment Deliverables
 
+The following documents contain the research, competitive evaluation, product strategy, rollout analysis and metrics.
+
 | File | Description |
 |---|---|
-| [01_user_research.md](01_user_research.md) | User interviews, pain points, findings, and invalidated assumptions |
-| [02_competitive_teardown.md](02_competitive_teardown.md) | Competitive analysis of ChatGPT and Gemini |
-| [03_prd_and_strategy.md](03_prd_and_strategy.md) | Product requirements, prioritisation, trade-offs, and AI failure matrix |
-| [04_stretch_analysis_and_rollout.md](04_stretch_analysis_and_rollout.md) | Third competitor teardown, extended failure matrix, and staged rollout |
-| [05_metrics_and_experiment.md](05_metrics_and_experiment.md) | Product metrics, AI guardrails, and Shadow Mode experiment |
-
-## Technology and Implementation
-
-- **Prototype platform:** Base44
-- **Frontend:** React
-- **Application framework:** TanStack Start
-- **Data:** Base44 entities and sample invoice records
-- **AI behaviour:** Simulated outputs and predetermined verification scenarios
+| [01_user_research.md](./01_user_research.md) | User research, interview findings, pain points and invalidated assumptions |
+| [02_competitive_teardown.md](./02_competitive_teardown.md) | ChatGPT and Gemini evaluation using invoice extraction and discrepancy detection tasks |
+| [03_prd_and_strategy.md](./03_prd_and_strategy.md) | Product requirements, target segment, feature scope, failure matrix and four-week execution plan |
+| [04_stretch_analysis_and_rollout.md](./04_stretch_analysis_and_rollout.md) | Third competitor analysis, extended failure cases, statistical reasoning and staged rollout strategy |
+| [05_metrics_and_experiment.md](./05_metrics_and_experiment.md) | North Star metric, activation, retention, AI guardrails and Shadow Mode ship-or-kill experiment |
 
 ## Key Product Decisions
 
-- Human approval remains mandatory.
-- Missing evidence is treated as unverified, not guessed.
-- Conflicting information is surfaced instead of silently resolved.
-- Users can correct AI outputs and retain an audit trail.
-- Autonomous payment execution is excluded from the initial scope.
+### Evidence over confidence
 
-## Prototype Limitations
+A confidence score is not proof that an invoice is correct.
 
-This is a product prototype built to demonstrate the proposed workflow.
+The system should show the evidence behind extracted information and clearly identify unresolved conflicts.
 
-- AI extraction and discrepancy detection use simulated outputs.
-- Uploaded documents are not processed by a production OCR pipeline.
-- External ERP and accounting integrations are not implemented.
-- Payment execution is not supported.
-- Sample records are provided to demonstrate different verification scenarios.
+### Human approval over autonomous payment
+
+The initial product keeps financial approval under human control.
+
+Autonomous payment execution is outside the prototype scope.
+
+### Deterministic checks for exact comparisons
+
+Arithmetic, quantity comparisons, rate comparisons and duplicate checks should use deterministic application logic wherever possible.
+
+AI should assist with extraction, interpretation and explanation rather than replace exact validation.
+
+### Focused scope over excessive automation
+
+The first version focuses on invoice verification and exception resolution rather than attempting to replace an entire accounts payable platform.
+
+## Technology and Implementation
+
+**Prototype platform:** Base44
+
+**Product concept:** AI-assisted invoice verification and exception management.
+
+The prototype uses predefined demonstration records and simulated verification outputs to make the core workflow reviewable.
 
 ## Repository Structure
 
 ```text
-antbox-product-intern/
+Ant-Box-product-intern/
 │
 ├── README.md
+│
 ├── 01_user_research.md
 ├── 02_competitive_teardown.md
 ├── 03_prd_and_strategy.md
@@ -113,10 +152,19 @@ antbox-product-intern/
 │
 └── assets/
     └── competitor-screenshots/
+        ├── S1_ChatGPT_Invoice_Extraction.png
+        ├── S2_ChatGPT_Verification_Limitations.png
+        ├── S3_ChatGPT_Discrepancy_Detection.png
+        ├── S4_Gemini_Invoice_Extraction.png
+        ├── S5_Gemini_Discrepancy_Detection.png
+        └── S6_Gemini_Approval_Recommendations.png
 ```
 
-Competitor screenshots should be added to the assets folder when captured. The repository should contain only files and screenshots that actually exist.
+## Final Product Principle
 
----
+TrustLedger AI is designed to reduce repetitive invoice verification work without hiding uncertainty or removing human accountability.
 
-**Product principle: Evidence first. Exceptions second. Human approval always.**
+The goal is not to make users trust AI blindly.
+
+The goal is to give them enough evidence to know when they can rely on a recommendation, when they need to investigate, and when they should override it.
+
