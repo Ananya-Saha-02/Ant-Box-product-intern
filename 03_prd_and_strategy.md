@@ -1,6 +1,7 @@
 # 03. Product Requirements Document and Strategy
 
 # TrustLedger AI
+
 ### Evidence-backed invoice verification and exception management
 
 **Product category:** AI-powered accounts payable workflow assistant  
@@ -37,7 +38,7 @@ TrustLedger AI addresses this problem through evidence-backed extraction, discre
 
 ## 2. Problem Definition
 
-### 2.1 The problem
+### 2.1 The Problem
 
 Traditional invoice processing involves multiple steps:
 
@@ -61,13 +62,13 @@ For example:
 
 A confident but incorrect recommendation can damage user trust and force finance teams to recheck the entire workflow manually.
 
-### 2.2 Product opportunity
+### 2.2 Product Opportunity
 
 Build an assistant that makes every important recommendation explainable.
 
 Users should be able to see:
 
-- What the AI extracted.
+- What the system extracted.
 - Which source supports each important value.
 - What does not match.
 - Why the system is uncertain.
@@ -81,7 +82,7 @@ The system should never treat an AI confidence score as proof that a financial r
 
 ## 3. Target Segment
 
-### 3.1 Primary target segment
+### 3.1 Primary Target Segment
 
 **Finance executives and operations managers in small and mid-sized manufacturing, trading and distribution businesses that regularly process vendor invoices against purchase orders and goods receipt records.**
 
@@ -94,7 +95,7 @@ These teams are a strong initial target because their workflows frequently invol
 - Manual exception handling.
 - Approval coordination.
 
-### 3.2 Primary user
+### 3.2 Primary User
 
 **Role:** Finance Executive / Accounts Payable Executive
 
@@ -115,7 +116,7 @@ These teams are a strong initial target because their workflows frequently invol
 - Time spent chasing approvals and clarifications.
 - Difficulty understanding why an AI recommendation should be trusted.
 
-### 3.3 Secondary user
+### 3.3 Secondary User
 
 **Role:** Finance Manager / Business Owner
 
@@ -126,7 +127,7 @@ These teams are a strong initial target because their workflows frequently invol
 - Monitor payment readiness.
 - Maintain financial accountability and audit records.
 
-### 3.4 Why start with this segment?
+### 3.4 Why Start With This Segment?
 
 The interviews covered different operational environments, including trading, manufacturing and logistics.
 
@@ -144,7 +145,7 @@ The initial product will therefore prioritise businesses with a reasonably docum
 
 "When I receive a vendor invoice, I want to verify it against the relevant purchase and receipt records, understand any discrepancies and resolve them quickly, so that I can confidently prepare it for approval without manually checking every field."
 
-### Supporting jobs
+### Supporting Jobs
 
 1. Extract invoice information without repeatedly typing it.
 2. Identify mismatches between invoices and supporting documents.
@@ -153,7 +154,7 @@ The initial product will therefore prioritise businesses with a reasonably docum
 5. Correct AI mistakes without losing the original information.
 6. Maintain a clear record of corrections and approvals.
 
-### Desired outcome
+### Desired Outcome
 
 The user should spend less time on repetitive checking and more time handling genuine exceptions.
 
@@ -161,16 +162,16 @@ The user should spend less time on repetitive checking and more time handling ge
 
 ## 5. Product Goals and Non-Goals
 
-### 5.1 Product goals
+### 5.1 Product Goals
 
 - Reduce repetitive manual invoice verification.
-- Make AI-generated findings explainable through supporting evidence.
-- Clearly distinguish verified information from uncertain information.
+- Make system-generated findings explainable through supporting evidence.
+- Clearly distinguish extracted information from independently verified information.
 - Prioritise invoices that require human attention.
 - Preserve human control over financial approval.
 - Maintain a traceable record of important actions.
 
-### 5.2 Non-goals
+### 5.2 Non-Goals
 
 The first version will not:
 
@@ -192,18 +193,18 @@ TrustLedger AI will provide a central workspace where finance teams can upload i
 
 The product will use a review-first approach.
 
-### Core workflow
+### Core Workflow
 
 1. User uploads an invoice.
 2. The system extracts important invoice fields.
 3. The user attaches or selects supporting documents.
 4. The system compares relevant information.
-5. Findings are classified by confidence and risk.
+5. Findings are classified by verification status and risk.
 6. The user reviews flagged items.
 7. The user corrects, rejects or approves the recommendation.
 8. The system records the action in an audit history.
 
-**Important:** The prototype will use simulated AI outputs and predefined example cases. These demonstrate the intended workflow and are not evidence of production AI accuracy.
+**Important:** The prototype uses simulated AI outputs and predefined example cases. These demonstrate the intended workflow and are not evidence of production AI accuracy.
 
 ---
 
@@ -211,7 +212,7 @@ The product will use a review-first approach.
 
 Only three major features will be developed during the four-week sprint.
 
-### Feature 1: Evidence-backed invoice extraction
+### Feature 1: Evidence-Backed Invoice Extraction
 
 **Problem addressed:** Manual data entry and uncertainty about where extracted values came from.
 
@@ -221,18 +222,18 @@ The system extracts structured information from uploaded invoices.
 
 Expected fields include:
 
-- Vendor name
-- GSTIN
-- Invoice number
-- Invoice date
-- Due date
-- Purchase order reference
-- Item description
-- Quantity
-- Unit rate
-- Subtotal
-- Tax amounts
-- Total amount
+- Vendor name.
+- GSTIN.
+- Invoice number.
+- Invoice date.
+- Due date.
+- Purchase order reference.
+- Item description.
+- Quantity.
+- Unit rate.
+- Subtotal.
+- Tax amounts.
+- Total amount.
 
 Each extracted field should be associated with its source location or supporting document wherever available.
 
@@ -250,9 +251,9 @@ Fields that cannot be read confidently should be highlighted rather than silentl
 - Users can inspect the original invoice alongside extracted values.
 - The interface distinguishes extracted information from independently verified information.
 
-### Feature 2: Confidence-based discrepancy detection
+### Feature 2: Confidence-Based Discrepancy Detection
 
-**Problem addressed:** Users cannot easily identify when AI results need checking.
+**Problem addressed:** Users cannot easily identify when system-generated results need checking.
 
 **Description:**
 
@@ -266,32 +267,102 @@ Initial comparison categories:
 - Invoice reference versus existing invoice records.
 - Invoice details versus goods receipt information.
 
-**Review classification:**
+### 7.2.1 Verification Status Definitions
+
+The following status definitions are used in the product.
 
 | Status | Meaning | Expected action |
 |---|---|---|
-| Matched | Available evidence agrees | Eligible for normal review |
-| Needs review | Evidence is incomplete or uncertain | Human verification |
-| Conflict detected | Supporting records disagree | Hold and investigate |
-| Missing evidence | Required document is unavailable | Request supporting document |
+| Matched | Available evidence agrees across the checks performed | Eligible for normal human review |
+| Needs Review | Evidence is incomplete, unclear or uncertain | Human verification required |
+| Conflict | Supporting records contain contradictory information | Hold and investigate |
+| Resolved | A previously identified issue has been addressed or manually resolved | Review the resolution and supporting evidence |
+| Approved | An authorised human has approved the invoice for the next workflow stage | Continue the organisation's approval process |
+| Rejected | An authorised human has rejected the invoice | Record the decision and reason |
 
-A confidence score may help prioritise review, but it must not override explicit discrepancies or missing evidence.
+**Missing evidence is a reason for the Needs Review status, not a separate invoice status in the prototype.**
 
-**Acceptance criteria:**
+For example, an invoice with no available GRN should remain in Needs Review because receipt verification cannot be completed.
+
+A missing document must not be treated as evidence that the invoice is correct.
+
+### 7.2.2 Confidence Versus Correctness
+
+A confidence score represents the system's estimated certainty about a particular extraction or interpretation.
+
+It does not establish:
+
+- That the invoice is genuine.
+- That the goods were received.
+- That the purchase was authorised.
+- That the vendor is legitimate.
+- That the invoice is free from duplicates.
+- That the invoice is safe to approve.
+
+Confidence should therefore be displayed alongside source evidence and verification status.
+
+A high-confidence extraction can still be incorrect.
+
+A field may be extracted with high confidence while the invoice itself conflicts with a purchase order or GRN.
+
+Explicit conflicts and missing required evidence must take priority over confidence scores.
+
+### 7.2.3 Acceptance Criteria
 
 - System identifies quantity and rate mismatches in the demonstration cases.
 - Financial differences show their calculation basis.
 - Conflicting or missing documents are visibly identified.
 - Each flagged result includes a reason.
 - The system recommends a next step.
+- An invoice with missing required evidence cannot be represented as fully matched.
+- A confidence score cannot independently authorise approval.
 
-### Feature 3: Human review, correction and audit history
+### 7.2.4 Deterministic Verification Principle
 
-**Problem addressed:** Users need control over AI decisions and a record of what happened.
+Not every verification task should be delegated to an AI model.
+
+Where the relevant data is structured, exact checks should use deterministic application logic.
+
+Examples include:
+
+- Arithmetic calculations.
+- Quantity comparisons.
+- Unit-rate comparisons.
+- Invoice total calculations.
+- Duplicate invoice number checks.
+- Exact matching of known purchase order references.
+
+AI may assist with:
+
+- Extracting information from unstructured documents.
+- Interpreting unclear descriptions.
+- Explaining discrepancies in plain language.
+- Suggesting what evidence may be required.
+
+The final comparison should use deterministic rules wherever possible.
+
+This separation reduces the risk of an AI model inventing arithmetic results or inconsistently comparing financial values.
+
+### 7.2.5 Matched Does Not Mean Guaranteed
+
+The Matched status means that the available records agree for the checks actually performed.
+
+It does not guarantee:
+
+- Invoice authenticity.
+- Absence of fraud.
+- Correctness of every external business record.
+- Completion of every possible compliance check.
+
+The interface should communicate the scope of the checks performed rather than imply universal verification.
+
+### Feature 3: Human Review, Correction and Audit History
+
+**Problem addressed:** Users need control over system decisions and a record of what happened.
 
 **Description:**
 
-Users can review AI findings and:
+Users can review findings and:
 
 - Accept a recommendation.
 - Correct an extracted field.
@@ -315,10 +386,10 @@ Every meaningful action should be recorded.
 **Acceptance criteria:**
 
 - Users can edit an incorrect extracted value.
-- Users can override an AI recommendation.
+- Users can override a system recommendation.
 - The correction or decision updates the invoice status.
 - The action appears in the audit history.
-- The original AI suggestion remains traceable.
+- The original system suggestion remains traceable.
 
 ---
 
@@ -345,7 +416,7 @@ The product must be designed around the possibility that AI will make mistakes.
 
 The following matrix defines the expected product behaviour for four important failure situations.
 
-### Scenario 1: Low confidence or unclear input
+### Scenario 1: Low Confidence or Unclear Input
 
 **Example:** An invoice scan is partially unreadable. The system cannot confidently identify the GSTIN or invoice amount.
 
@@ -372,7 +443,7 @@ Allow manual correction or request a clearer document upload. Do not invent a re
 - Frequency of document re-uploads.
 - Time required to resolve unclear fields.
 
-### Scenario 2: Conflicting sources
+### Scenario 2: Conflicting Sources
 
 **Example:** The purchase order specifies 100 units, while the invoice requests payment for 120 units.
 
@@ -405,10 +476,10 @@ Do not assume that the additional quantity was delivered or authorised.
 
 - Number of conflicts detected.
 - Percentage of conflicts resolved with additional evidence.
-- Number of AI mismatch findings dismissed by users.
+- Number of system mismatch findings dismissed by users.
 - Frequency of unresolved conflicts.
 
-### Scenario 3: User overrides the AI
+### Scenario 3: User Overrides the AI
 
 **Example:** The AI flags an invoice rate as incorrect, but the finance manager knows that a revised rate was approved through an authorised agreement.
 
@@ -437,7 +508,7 @@ The system must not silently replace its original result.
 - Percentage of overrides supported by evidence.
 - Repeated override patterns for similar invoice cases.
 
-### Scenario 4: High-stakes or irreversible action
+### Scenario 4: High-Stakes or Irreversible Action
 
 **Example:** An invoice is ready for approval, but the next step would authorise a payment above the organisation's approval limit.
 
@@ -479,7 +550,7 @@ The sprint is designed for one AI Engineer and one Full-Stack Engineer.
 | Week 3 | Implement PO/invoice comparison and discrepancy logic | Build review queue, correction and override flow | Working exception management |
 | Week 4 | Test failure cases and improve output consistency | Build audit history, polish workflow and deploy | End-to-end prototype |
 
-### Scope protection
+### Scope Protection
 
 If time becomes constrained, prioritise:
 
@@ -499,7 +570,7 @@ The first sprint is successful if a reviewer can complete the following workflow
 1. Upload or select a sample invoice and receive a useful result in under two minutes.
 2. Inspect a high-confidence case with supporting evidence.
 3. Identify a low-confidence or conflicting case.
-4. Correct or override an AI recommendation.
+4. Correct or override a system recommendation.
 5. See the resulting decision in the audit history.
 
 These are prototype acceptance criteria, not claims of production performance.
@@ -508,25 +579,31 @@ These are prototype acceptance criteria, not claims of production performance.
 
 ## 12. Key Product Trade-offs
 
-### Automation versus control
+### Automation Versus Control
 
 **Decision:** Prioritise human-reviewed recommendations over autonomous financial decisions.
 
 **Reason:** A wrong financial recommendation can have consequences beyond a poor user experience.
 
-### Breadth versus depth
+### Breadth Versus Depth
 
 **Decision:** Focus on purchase-order-based invoice verification rather than supporting every possible accounts payable workflow.
 
 **Reason:** A narrower workflow is more achievable within the available engineering capacity.
 
-### Confidence scores versus evidence
+### Confidence Scores Versus Evidence
 
 **Decision:** Show supporting documents and reasons alongside confidence indicators.
 
 **Reason:** A numerical confidence score alone does not tell a finance professional why a recommendation should be trusted.
 
-### Speed versus reliability
+### AI Versus Deterministic Logic
+
+**Decision:** Use deterministic logic for exact financial comparisons and arithmetic, with AI assisting extraction and interpretation.
+
+**Reason:** Exact calculations should be reproducible and testable. AI-generated explanations should not replace the underlying calculation.
+
+### Speed Versus Reliability
 
 **Decision:** Require additional review when evidence is missing or conflicting.
 
@@ -543,6 +620,7 @@ These are prototype acceptance criteria, not claims of production performance.
 | False discrepancy detection | Unnecessary manual work | Explain calculation and allow human override |
 | Incorrect confidence classification | User over-trusts AI | Never use confidence alone to authorise financial actions |
 | Poor audit history | Difficult investigation and accountability | Record corrections, overrides and approval decisions |
+| Inconsistent financial comparisons | Incorrect discrepancy amounts | Use deterministic calculations and compare equivalent financial bases |
 | Excessive product scope | Incomplete prototype | Protect the three-feature sprint scope |
 
 ---
@@ -559,4 +637,5 @@ The first version will help finance teams move from manually checking every invo
 
 The product will not attempt to eliminate human judgement. It will make human judgement faster, better informed and easier to audit.
 
-**Strategic direction:** Evidence first. Exceptions second. Human approval always.
+**Strategic direction: Evidence first. Exceptions second. Human approval always.**
+
